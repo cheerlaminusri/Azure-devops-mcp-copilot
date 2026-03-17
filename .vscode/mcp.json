@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "ado": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@azure-devops/mcp",
+        "${env:ADO_ORG}",
+        "-d",
+        "work-items"
+      ]
+    }
+  }
+}
