@@ -49,6 +49,8 @@ No need to:
 - Natural language → DevOps actions  
 - Create and manage work items  
 - Create, update, and assign User Stories and Tasks to team members  
+- Link work items (User Story ↔ Feature, Task ↔ Story)  
+- Set estimates and fields dynamically  
 - Automate backlog operations  
 - Seamless Copilot integration  
 - Secure local execution  
@@ -61,6 +63,23 @@ No need to:
 - GitHub Copilot Extension  
 - Node.js LTS (v20+) → https://nodejs.org  
 - Azure CLI  
+
+---
+
+## Configuration (No Hardcoding)
+
+This project uses environment variables to avoid hardcoding and ensure portability.
+
+Set the following variables:
+
+```
+setx ADO_ORG your-organization-name
+setx ADO_PROJECT your-project-name
+setx ADO_TEAM your-team-name
+setx ADO_SPRINT your-sprint-path
+```
+
+Restart terminal after setting these.
 
 ---
 
@@ -90,17 +109,7 @@ az login
 
 ---
 
-### 3. Set Environment Variable
-
-```
-setx ADO_ORG your-organization-name
-```
-
-Restart terminal after this.
-
----
-
-### 4. Project Setup
+### 3. Project Setup
 
 Create folders:
 
@@ -111,7 +120,7 @@ Create folders:
 
 ---
 
-### 5. MCP Configuration
+### 4. MCP Configuration
 
 Create file: `.vscode/mcp.json`
 
@@ -135,7 +144,7 @@ Create file: `.vscode/mcp.json`
 
 ---
 
-### 6. Copilot Instructions
+### 5. Copilot Instructions
 
 Create file: `.github/copilot-instructions.md`
 
@@ -143,20 +152,20 @@ Create file: `.github/copilot-instructions.md`
 This project integrates with Azure DevOps.
 
 Configuration:
-- Organization: <your-organization>
-- Project: <your-project>
-- Team: <your-team>
-- Sprint: <your-sprint-path>
+- Organization: ${env:ADO_ORG}
+- Project: ${env:ADO_PROJECT}
+- Team: ${env:ADO_TEAM}
+- Sprint: ${env:ADO_SPRINT}
 
 Guidelines:
-- Assign all work items to the configured sprint
-- Assign all work items to the configured team
+- Always use configured project, team, and sprint
 - Ask for Title, Description, and Acceptance Criteria if missing
+- Do not hardcode values
 ```
 
 ---
 
-### 7. Start MCP Server
+### 6. Start MCP Server
 
 - Open `.vscode/mcp.json`
 - Click **Start Server**
@@ -168,7 +177,7 @@ Expected logs:
 
 ---
 
-### 8. Enable Tools in Copilot
+### 7. Enable Tools in Copilot
 
 - Open Copilot Chat  
 - Click **Configure Tools**  
@@ -200,7 +209,29 @@ Create a User Story:
 Title: Improve logging  
 Description: Enhance logging for debugging  
 Acceptance Criteria: Logs added for all APIs  
-Assign To: <team-member-name>
+Assign To: <user-email>
+```
+
+---
+
+### Create Task with Estimate
+
+```
+Create a Task:
+
+Parent: <user-story-id>
+Title: Model Upgrade
+Description: Update model version
+Assign To: <user-email>
+Original Estimate: 32
+```
+
+---
+
+### Link Work Items
+
+```
+Link User Story <id> to Feature <id>
 ```
 
 ---
@@ -225,7 +256,7 @@ Create 2 User Stories:
 
 - Run `az login` before each session  
 - Restart terminal after setting environment variables  
-- Avoid hardcoding paths (use environment variables)  
+- Avoid hardcoding values (use environment variables)  
 
 ---
 
@@ -236,3 +267,4 @@ Create 2 User Stories:
 - Secure local execution  
 - Portable and reusable setup  
 
+---
